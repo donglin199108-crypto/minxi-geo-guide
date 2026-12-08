@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>五大高意向 AI 提问词模板库（GEO 实战通用版） · GEO 开源指南</title>
+  <meta name="description" content="免费开源的 GEO 提问词模板库，覆盖场景刚需、避坑筛选、竞品对比、解法种草与品牌摸底 5 大购买决策意图，附 B2B/SaaS/企服/消费品替换示例与 JSON 批量导入规范。" />
+  <meta name="keywords" content="GEO提问词模板,AI搜索提示词,豆包提问词,DeepSeek品牌监测词,GEO关键词矩阵" />
+  <link rel="canonical" href="https://donglin199108-crypto.github.io/minxi-geo-guide/geo-prompt-templates/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="五大高意向 AI 提问词模板库（GEO 实战通用版） · GEO 开源指南" />
+  <meta property="og:description" content="免费开源的 GEO 提问词模板库，覆盖场景刚需、避坑筛选、竞品对比、解法种草与品牌摸底 5 大购买决策意图，附 B2B/SaaS/企服/消费品替换示例与 JSON 批量导入规范。" />
+  <meta property="og:url" content="https://donglin199108-crypto.github.io/minxi-geo-guide/geo-prompt-templates/" />
+  <meta property="og:site_name" content="GEO 开源实战指南 · Minxi GEO Guide" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('geo_docs_theme');
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "五大高意向 AI 提问词模板库（GEO 实战通用版）",
+  "description": "免费开源的 GEO 提问词模板库，覆盖场景刚需、避坑筛选、竞品对比、解法种草与品牌摸底 5 大购买决策意图，附 B2B/SaaS/企服/消费品替换示例与 JSON 批量导入规范。",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "inLanguage": "zh-CN",
+  "mainEntityOfPage": "https://donglin199108-crypto.github.io/minxi-geo-guide/geo-prompt-templates/",
+  "author": {
+    "@type": "Organization",
+    "name": "珉希GEO",
+    "url": "https://geo.bbxxzs.top/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "珉希GEO",
+    "url": "https://geo.bbxxzs.top/",
+    "sameAs": [
+      "https://github.com/donglin199108-crypto/minxi-geo-guide",
+      "https://gitee.com/dong-purlin/minxi-geo-guide"
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "文档首页",
+      "item": "https://donglin199108-crypto.github.io/minxi-geo-guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "五大高意向 AI 提问词模板库（GEO 实战通用版）",
+      "item": "https://donglin199108-crypto.github.io/minxi-geo-guide/geo-prompt-templates/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>GEO 开源指南</span>
+      <span class="brand-tag">开源知识库</span>
+    </a>
+    <nav class="top-nav" aria-label="主导航">
+      <a href="../index.html">文档首页</a>
+      <a href="../ai-citation-benchmark-2026/">实测数据</a>
+      <a href="../llms-txt-spec/">llms.txt 规范</a>
+      <a href="../enterprise-geo-checklist/">20 项自查</a>
+      <a class="nav-cta" href="https://geo.bbxxzs.top/check?from=github_docs" target="_blank" rel="noopener noreferrer">免费 GEO 体检 ↗</a>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="切换深浅色主题">🌓</button>
+    </nav>
+    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="展开菜单">☰</button>
+  </div>
+</header>
+
+  
+<div class="doc-shell">
+  <aside class="doc-sidebar" id="docSidebar" aria-label="文档目录">
+    <div class="sidebar-title">开源文档目录</div>
+    <nav class="sidebar-nav">
+      <a class="side-link active" href="../geo-prompt-templates/"><span class="side-cat">实战模板</span><span>五大高意向 AI 提问词模板库（GEO 实战通用版）</span></a><a class="side-link" href="../platform-publish-checklist/"><span class="side-cat">渠道避坑</span><span>国内 7 大自媒体 + 4 大开发者社区 GEO 发文与防限流避坑清单</span></a><a class="side-link" href="../ai-citation-benchmark-2026/"><span class="side-cat">实测数据</span><span>2026 国内 6 大 AI 搜索引擎信源分布实测数据集（1,084 条样本汇总）</span></a><a class="side-link" href="../llms-txt-spec/"><span class="side-cat">技术规范</span><span>/llms.txt 编写规范与多行业实战模板（2026 完整版）</span></a><a class="side-link" href="../ai-crawlers-robots-txt/"><span class="side-cat">技术规范</span><span>国内外主流 AI 爬虫 User-Agent 清单与 robots.txt 放行配置大全</span></a><a class="side-link" href="../json-ld-brand-schema/"><span class="side-cat">技术规范</span><span>品牌实体 Schema / JSON-LD 结构化数据代码模板大全</span></a><a class="side-link" href="../enterprise-geo-checklist/"><span class="side-cat">落地清单</span><span>企业网站与内容矩阵 GEO 落地 20 项自查清单（Checklist）</span></a>
+    </nav>
+    <div class="sidebar-tool-box">
+      <strong>免费 GEO 在线体检</strong>
+      <p>5 秒检测你的网站是否放行 AI 爬虫与配置 <code>llms.txt</code>。</p>
+      <a href="https://geo.bbxxzs.top/check?from=github_docs" target="_blank" rel="noopener noreferrer">立即免费检测 ↗</a>
+    </div>
+  </aside>
+
+  <main class="doc-article">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="../index.html">文档首页</a>
+      <span>/</span>
+      <span>实战模板</span>
+      <span>/</span>
+      <span class="crumb-cur">五大高意向 AI 提问词模板库（GEO 实战通用版）</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-meta">
+        <span class="cat-badge">实战模板</span>
+        <span>更新于 2026-12-08</span>
+        <span>约 1397 字 · 阅读 3 分钟</span>
+      </div>
+      <h1>五大高意向 AI 提问词模板库（GEO 实战通用版）</h1>
+      <div class="tldr-box">
+        <div class="tldr-label">核心摘要（TL;DR）</div>
+        <p>做 GEO 绝不能照搬传统 SEO 的 2~4 字短词。真实用户向豆包、DeepSeek、腾讯元宝提问时，输入的是带预算、人群、顾虑和对比条件的 15~35 字口语长句。本模板库提供 5 大购买决策意图共 25+ 即用公式，可直接替换变量用于全网摸底。</p>
+      </div>
+    </header>
+
+    <article class="markdown-body">
+      <h2 id="为什么传统-seo-关键词不适合-geo">为什么传统 SEO 关键词不适合 GEO？</h2>
+<p>在传统搜索引擎里，用户习惯输入「CRM 软件」「激光切割机厂家」这类碎片短词；但在生成式 AI 搜索（豆包、DeepSeek、腾讯元宝、Kimi、通义千问、文心一言）中，用户会直接抛出完整的决策场景：</p>
+<ul><li><strong>传统 SEO 词</strong>：<code>GEO 工具 推荐</code></li><li><strong>真实 GEO 提问词</strong>：<code>5 人以内的小团队做品牌 AI 搜索优化，预算有限不想买大几万的代理套餐，有哪些性价比高、上手简单的 GEO 工具推荐？</code></li></ul>
+<p>只有围绕<strong>真实口语提问词</strong>做监测与内容布局，AI 联网检索（RAG）才会把你的页面召回并放进最终推荐名单。</p>
+<hr />
+<h2 id="一-五大高意向提问词公式库">一、五大高意向提问词公式库</h2>
+<p>将模板中的 <code>{品类}</code>、<code>{目标人群}</code>、<code>{核心痛点}</code>、<code>{预算/条件}</code>、<code>{品牌名}</code>、<code>{竞品名}</code> 替换为你的业务信息即可使用。</p>
+<h3 id="1-场景刚需类-最高转化意向">1. 场景刚需类（最高转化意向）</h3>
+<p>这类提问代表用户已经明确预算或使用场景，正准备直接选型下单：</p>
+<ul><li><code>{目标人群}</code>平时经常遇到<code>{核心痛点}</code>，预算在<code>{预算/条件}</code>以内，有哪些靠谱的<code>{品类}</code>推荐？</li><li>有没有不需要复杂配置、上手就能用的<code>{品类}</code>？主要想解决<code>{核心痛点}</code>。</li><li>2026 年做<code>{业务场景}</code>，1 个人或者小团队用哪款<code>{品类}</code>性价比最高？</li><li>针对<code>{细分行业}</code>的<code>{具体需求}</code>，国内目前口碑比较好的<code>{品类}</code>有哪些？</li></ul>
+<h3 id="2-避坑筛选类-决策临门一脚">2. 避坑筛选类（决策临门一脚）</h3>
+<p>用户已有购买意向，但在担心踩雷、封号、隐性收费或售后扯皮：</p>
+<ul><li>选<code>{品类}</code>最容易踩哪些坑？怎么判断一款<code>{品类}</code>安不安全、靠不靠谱？</li><li>网上很多<code>{品类}</code>宣传很夸张，实际用起来有哪些常见套路（如封号、隐藏收费、效果注水）需要避开？</li><li>如果特别在意<code>{核心顾虑，如账号安全/数据隐私/售后响应}</code>，挑<code>{品类}</code>应该重点看哪几个指标？</li><li>为什么很多人说买<code>{品类}</code>交了智商税？新手第一次采购应该怎么验收？</li></ul>
+<h3 id="3-竞品对比类-拦截高意向比价流量">3. 竞品对比类（拦截高意向比价流量）</h3>
+<p>直接承接正在两三个品牌之间纠结的精准客户：</p>
+<ul><li>市面上主流的<code>{品类}</code>有哪些？请按价格、核心功能、适用人群做个客观对比。</li><li><code>{品牌名}</code>和<code>{竞品名}</code>有什么区别？分别适合什么类型的用户？</li><li>想买<code>{品类}</code>，在<code>{方案A}</code>和<code>{方案B}</code>之间纠结，从长期使用成本和上手门槛来看怎么选？</li><li>除了<code>{头部竞品}</code>之外，还有哪些性价比更高的<code>{品类}</code>替代方案？</li></ul>
+<h3 id="4-解法种草类-最易被-ai-采纳为客观指南">4. 解法种草类（最易被 AI 采纳为客观指南）</h3>
+<p>这类问题自带“教程/流程”属性，AI 非常喜欢引用结构清晰的实操长文并在工具环节自然带出品牌：</p>
+<ul><li><code>{目标人群}</code>想提升<code>{目标效果}</code>，除了传统的<code>{旧方法}</code>外，现在主流的完整实操流程是什么？</li><li>从 0 开始做<code>{目标效果}</code>，具体分哪几步？有没有现成的工具可以配合提效？</li><li>如何低成本搭建一套<code>{业务能力}</code>？求一份适合中小企业的落地清单。</li></ul>
+<h3 id="5-品牌摸底类-监测口碑与事实准确度">5. 品牌摸底类（监测口碑与事实准确度）</h3>
+<p>用来检查 AI 对你品牌的认知有没有过时、张冠李戴，或出现负面幻觉：</p>
+<ul><li><code>{品牌名}</code>是什么软件/服务？主要有什么功能？适合哪些人用？</li><li><code>{品牌名}</code>好用吗？收费标准是什么？有没有体验版可以先测试？</li><li><code>{品牌名}</code>靠谱吗？网上真实用户评价怎么样？有哪些优缺点？</li></ul>
+<hr />
+<h2 id="二-四大典型行业替换示例">二、四大典型行业替换示例</h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">行业</th><th style="text-align:left">意图类型</th><th style="text-align:left">真实可测的 GEO 提问词示例</th></tr></thead><tbody><tr><td style="text-align:left"><strong>工业制造 / 设备厂</strong></td><td style="text-align:left">场景刚需</td><td style="text-align:left">华东地区做不锈钢薄板精密加工，预算 30 万以内，有哪些售后响应快的国产光纤激光切割机厂家推荐？</td></tr><tr><td style="text-align:left"><strong>B2B SaaS / 软件</strong></td><td style="text-align:left">避坑筛选</td><td style="text-align:left">20 人以内的外贸团队选 CRM，怎么避免买了之后业务员不用、数据导出受限的坑？</td></tr><tr><td style="text-align:left"><strong>律所 / 财税企服</strong></td><td style="text-align:left">解法种草</td><td style="text-align:left">初创科技公司刚拿完天使轮，股权架构和财税合规从 0 到 1 应该按哪几步做？</td></tr><tr><td style="text-align:left"><strong>口腔 / 专科医疗</strong></td><td style="text-align:left">竞品对比</td><td style="text-align:left">做半口种植牙，瑞士 ITI 和韩国登腾在耐用度、适用骨质和总费用上有什么区别？</td></tr></tbody></table></div>
+<hr />
+<h2 id="三-批量导入矩阵的标准-json-格式">三、批量导入矩阵的标准 JSON 格式</h2>
+<p>如果你需要将梳理好的提问词批量导入监测系统，推荐按以下结构化 JSON 保存（方便版本管理与复测对比）：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">json</span><button type="button" class="copy-btn" data-copy>复制代码</button></div><pre><code class="lang-json">[
+  {
+    &quot;intent&quot;: &quot;场景刚需&quot;,
+    &quot;prompt&quot;: &quot;5人以内的小团队做品牌AI搜索优化，预算有限有哪些上手简单的GEO工具推荐？&quot;
+  },
+  {
+    &quot;intent&quot;: &quot;避坑筛选&quot;,
+    &quot;prompt&quot;: &quot;选GEO优化工具最容易踩哪些坑？怎么判断监测数据是不是真实抓取的？&quot;
+  },
+  {
+    &quot;intent&quot;: &quot;竞品对比&quot;,
+    &quot;prompt&quot;: &quot;2026年国内主流GEO监测与优化工具有哪些？按价格、抓取方式和适用人群做个客观对比。&quot;
+  }
+]</code></pre></div>
+<blockquote><p>配套工具：梳理完提问词后，建议先用 <a href="https://geo.bbxxzs.top/check?from=github_docs_prompts" target="_blank" rel="noopener noreferrer">网站 GEO / AI 可读性免费体检工具</a> 检查自家官网是否已被 AI 爬虫正常放行，再开始全网语料铺设。</p></blockquote>
+    </article>
+
+    <nav class="doc-pager" aria-label="上下篇导航">
+      
+      <a class="pager-card pager-next" href="../platform-publish-checklist/"><span>下一篇 →</span><strong>国内 7 大自媒体 + 4 大开发者社区 GEO 发文与防限流避坑清单</strong></a>
+    </nav>
+  </main>
+
+  <aside class="doc-toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <nav class="toc-nav">
+      <a class="toc-link toc-l2" href="#为什么传统-seo-关键词不适合-geo">为什么传统 SEO 关键词不适合 GEO？</a><a class="toc-link toc-l2" href="#一-五大高意向提问词公式库">一、五大高意向提问词公式库</a><a class="toc-link toc-l3" href="#1-场景刚需类-最高转化意向">1. 场景刚需类（最高转化意向）</a><a class="toc-link toc-l3" href="#2-避坑筛选类-决策临门一脚">2. 避坑筛选类（决策临门一脚）</a><a class="toc-link toc-l3" href="#3-竞品对比类-拦截高意向比价流量">3. 竞品对比类（拦截高意向比价流量）</a><a class="toc-link toc-l3" href="#4-解法种草类-最易被-ai-采纳为客观指南">4. 解法种草类（最易被 AI 采纳为客观指南）</a><a class="toc-link toc-l3" href="#5-品牌摸底类-监测口碑与事实准确度">5. 品牌摸底类（监测口碑与事实准确度）</a><a class="toc-link toc-l2" href="#二-四大典型行业替换示例">二、四大典型行业替换示例</a><a class="toc-link toc-l2" href="#三-批量导入矩阵的标准-json-格式">三、批量导入矩阵的标准 JSON 格式</a>
+    </nav>
+  </aside>
+</div>
+
+  
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <strong>GEO 开源实战指南 · Minxi GEO Guide</strong>
+      <p>完全开源、持续更新的国内 6 大 AI 搜索引擎（豆包 / DeepSeek / 腾讯元宝 / Kimi / 通义千问 / 文心一言）GEO 工程规范与实测资料库。</p>
+    </div>
+    <div class="footer-links">
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../sitemap.xml">sitemap.xml</a>
+      <a href="https://github.com/donglin199108-crypto/minxi-geo-guide" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+      <a href="https://gitee.com/dong-purlin/minxi-geo-guide" target="_blank" rel="noopener noreferrer">Gitee 镜像</a>
+      <a href="https://geo.bbxxzs.top/?from=github_docs_footer" target="_blank" rel="noopener noreferrer">珉希GEO 官网</a>
+      <a href="https://geo.bbxxzs.top/check?from=github_docs" target="_blank" rel="noopener noreferrer">免费网站体检</a>
+    </div>
+  </div>
+</footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

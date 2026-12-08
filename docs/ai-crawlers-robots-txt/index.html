@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>国内外主流 AI 爬虫 User-Agent 清单与 robots.txt 放行配置大全 · GEO 开源指南</title>
+  <meta name="description" content="完整汇总豆包 Bytespider、百度 Baiduspider、必应 Bingbot、搜狗、神马、GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot 等爬虫标识，提供 3 套可直接复制的 robots.txt 模板与 WAF 误拦排查方法。" />
+  <meta name="keywords" content="AI爬虫User-Agent,robots.txt放行AI,Bytespider配置,GPTBot放行,Cloudflare误拦AI爬虫" />
+  <link rel="canonical" href="https://donglin199108-crypto.github.io/minxi-geo-guide/ai-crawlers-robots-txt/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="国内外主流 AI 爬虫 User-Agent 清单与 robots.txt 放行配置大全 · GEO 开源指南" />
+  <meta property="og:description" content="完整汇总豆包 Bytespider、百度 Baiduspider、必应 Bingbot、搜狗、神马、GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot 等爬虫标识，提供 3 套可直接复制的 robots.txt 模板与 WAF 误拦排查方法。" />
+  <meta property="og:url" content="https://donglin199108-crypto.github.io/minxi-geo-guide/ai-crawlers-robots-txt/" />
+  <meta property="og:site_name" content="GEO 开源实战指南 · Minxi GEO Guide" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('geo_docs_theme');
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "国内外主流 AI 爬虫 User-Agent 清单与 robots.txt 放行配置大全",
+  "description": "完整汇总豆包 Bytespider、百度 Baiduspider、必应 Bingbot、搜狗、神马、GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot 等爬虫标识，提供 3 套可直接复制的 robots.txt 模板与 WAF 误拦排查方法。",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "inLanguage": "zh-CN",
+  "mainEntityOfPage": "https://donglin199108-crypto.github.io/minxi-geo-guide/ai-crawlers-robots-txt/",
+  "author": {
+    "@type": "Organization",
+    "name": "珉希GEO",
+    "url": "https://geo.bbxxzs.top/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "珉希GEO",
+    "url": "https://geo.bbxxzs.top/",
+    "sameAs": [
+      "https://github.com/donglin199108-crypto/minxi-geo-guide",
+      "https://gitee.com/dong-purlin/minxi-geo-guide"
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "文档首页",
+      "item": "https://donglin199108-crypto.github.io/minxi-geo-guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "国内外主流 AI 爬虫 User-Agent 清单与 robots.txt 放行配置大全",
+      "item": "https://donglin199108-crypto.github.io/minxi-geo-guide/ai-crawlers-robots-txt/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>GEO 开源指南</span>
+      <span class="brand-tag">开源知识库</span>
+    </a>
+    <nav class="top-nav" aria-label="主导航">
+      <a href="../index.html">文档首页</a>
+      <a href="../ai-citation-benchmark-2026/">实测数据</a>
+      <a href="../llms-txt-spec/">llms.txt 规范</a>
+      <a href="../enterprise-geo-checklist/">20 项自查</a>
+      <a class="nav-cta" href="https://geo.bbxxzs.top/check?from=github_docs" target="_blank" rel="noopener noreferrer">免费 GEO 体检 ↗</a>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="切换深浅色主题">🌓</button>
+    </nav>
+    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="展开菜单">☰</button>
+  </div>
+</header>
+
+  
+<div class="doc-shell">
+  <aside class="doc-sidebar" id="docSidebar" aria-label="文档目录">
+    <div class="sidebar-title">开源文档目录</div>
+    <nav class="sidebar-nav">
+      <a class="side-link" href="../geo-prompt-templates/"><span class="side-cat">实战模板</span><span>五大高意向 AI 提问词模板库（GEO 实战通用版）</span></a><a class="side-link" href="../platform-publish-checklist/"><span class="side-cat">渠道避坑</span><span>国内 7 大自媒体 + 4 大开发者社区 GEO 发文与防限流避坑清单</span></a><a class="side-link" href="../ai-citation-benchmark-2026/"><span class="side-cat">实测数据</span><span>2026 国内 6 大 AI 搜索引擎信源分布实测数据集（1,084 条样本汇总）</span></a><a class="side-link" href="../llms-txt-spec/"><span class="side-cat">技术规范</span><span>/llms.txt 编写规范与多行业实战模板（2026 完整版）</span></a><a class="side-link active" href="../ai-crawlers-robots-txt/"><span class="side-cat">技术规范</span><span>国内外主流 AI 爬虫 User-Agent 清单与 robots.txt 放行配置大全</span></a><a class="side-link" href="../json-ld-brand-schema/"><span class="side-cat">技术规范</span><span>品牌实体 Schema / JSON-LD 结构化数据代码模板大全</span></a><a class="side-link" href="../enterprise-geo-checklist/"><span class="side-cat">落地清单</span><span>企业网站与内容矩阵 GEO 落地 20 项自查清单（Checklist）</span></a>
+    </nav>
+    <div class="sidebar-tool-box">
+      <strong>免费 GEO 在线体检</strong>
+      <p>5 秒检测你的网站是否放行 AI 爬虫与配置 <code>llms.txt</code>。</p>
+      <a href="https://geo.bbxxzs.top/check?from=github_docs" target="_blank" rel="noopener noreferrer">立即免费检测 ↗</a>
+    </div>
+  </aside>
+
+  <main class="doc-article">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="../index.html">文档首页</a>
+      <span>/</span>
+      <span>技术规范</span>
+      <span>/</span>
+      <span class="crumb-cur">国内外主流 AI 爬虫 User-Agent 清单与 robots.txt 放行配置大全</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-meta">
+        <span class="cat-badge">技术规范</span>
+        <span>更新于 2026-12-08</span>
+        <span>约 926 字 · 阅读 2 分钟</span>
+      </div>
+      <h1>国内外主流 AI 爬虫 User-Agent 清单与 robots.txt 放行配置大全</h1>
+      <div class="tldr-box">
+        <div class="tldr-label">核心摘要（TL;DR）</div>
+        <p>很多企业官网内容写得很好，却在 AI 搜索里完全“查无此人”，第一大隐形杀手就是 robots.txt 或 CDN/WAF 把 Bytespider、Bingbot 或 AI 搜索爬虫直接挡在了门外。本文给出完整爬虫对照表与 3 套可直接落地的配置方案。</p>
+      </div>
+    </header>
+
+    <article class="markdown-body">
+      <h2 id="一-国内外主流-ai-搜索与检索爬虫-user-agent-对照表">一、国内外主流 AI 搜索与检索爬虫 User-Agent 对照表</h2>
+<p>在为独立站做 GEO 技术适配时，以下爬虫决定了你的页面能否被国内 6 大 AI 与海外主流 AI 正常抓取和引用：</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">爬虫标识 (<code>User-Agent</code>)</th><th style="text-align:left">所属平台 / 生态</th><th style="text-align:left">影响的 AI 搜索引擎</th><th style="text-align:left">策略建议</th></tr></thead><tbody><tr><td style="text-align:left"><code>Bytespider</code></td><td style="text-align:left">字节跳动 / 头条搜索</td><td style="text-align:left">豆包（Doubao）、头条搜索</td><td style="text-align:left"><strong>必须放行</strong>（很多默认 WAF 规则会误封）</td></tr><tr><td style="text-align:left"><code>Baiduspider</code></td><td style="text-align:left">百度搜索</td><td style="text-align:left">文心一言、百度 AI 搜索</td><td style="text-align:left"><strong>必须放行</strong></td></tr><tr><td style="text-align:left"><code>Bingbot</code></td><td style="text-align:left">微软必应</td><td style="text-align:left">DeepSeek、Kimi、ChatGPT Search、Copilot</td><td style="text-align:left"><strong>必须放行</strong>（国内多家 AI 联网检索高度依赖）</td></tr><tr><td style="text-align:left"><code>Sogou web spider</code></td><td style="text-align:left">搜狗搜索</td><td style="text-align:left">腾讯元宝、微信搜索</td><td style="text-align:left"><strong>必须放行</strong></td></tr><tr><td style="text-align:left"><code>YisouSpider</code></td><td style="text-align:left">阿里神马 / 夸克</td><td style="text-align:left">通义千问（Qwen）、夸克 AI</td><td style="text-align:left"><strong>必须放行</strong></td></tr><tr><td style="text-align:left"><code>OAI-SearchBot</code></td><td style="text-align:left">OpenAI 实时搜索</td><td style="text-align:left">ChatGPT Search</td><td style="text-align:left">强烈建议放行</td></tr><tr><td style="text-align:left"><code>GPTBot</code></td><td style="text-align:left">OpenAI 训练与抓取</td><td style="text-align:left">OpenAI 生态</td><td style="text-align:left">希望提升品牌曝光建议放行</td></tr><tr><td style="text-align:left"><code>PerplexityBot</code></td><td style="text-align:left">Perplexity AI</td><td style="text-align:left">Perplexity 实时检索</td><td style="text-align:left">强烈建议放行</td></tr><tr><td style="text-align:left"><code>ClaudeBot</code></td><td style="text-align:left">Anthropic</td><td style="text-align:left">Claude 搜索与引用</td><td style="text-align:left">建议放行</td></tr><tr><td style="text-align:left"><code>Google-Extended</code></td><td style="text-align:left">Google Gemini</td><td style="text-align:left">Gemini / AI Overviews</td><td style="text-align:left">建议放行</td></tr></tbody></table></div>
+<hr />
+<h2 id="二-3-套可直接复制的-robots-txt-配置模板">二、3 套可直接复制的 <code>robots.txt</code> 配置模板</h2>
+<h3 id="方案-a-全面拥抱-geo-推荐绝大多数品牌官网与开源文档站">方案 A：全面拥抱 GEO（推荐绝大多数品牌官网与开源文档站）</h3>
+<p>显式放行所有主流搜索引擎与 AI 检索爬虫，同时屏蔽后台登录页与接口路径，并在末尾声明 <code>Sitemap</code>：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button type="button" class="copy-btn" data-copy>复制代码</button></div><pre><code class="lang-text">User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/private/
+
+# 显式放行国内主流 AI 与搜索爬虫
+User-agent: Bytespider
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Sogou web spider
+Allow: /
+
+User-agent: YisouSpider
+Allow: /
+
+# 显式放行海外主流 AI 检索爬虫
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://your-domain.com/sitemap.xml</code></pre></div>
+<h3 id="方案-b-只允许-实时搜索引用-不允许-模型底层训练">方案 B：只允许“实时搜索引用”，不允许“模型底层训练”</h3>
+<p>适合对版权敏感、但仍希望出现在 AI 搜索答案与参考链接里的媒体或知识付费站点：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button type="button" class="copy-btn" data-copy>复制代码</button></div><pre><code class="lang-text">User-agent: *
+Allow: /
+
+# 放行实时联网搜索引用爬虫
+User-agent: Bingbot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# 屏蔽纯模型训练爬虫
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+Sitemap: https://your-domain.com/sitemap.xml</code></pre></div>
+<hr />
+<h2 id="三-比-robots-txt-更隐蔽的-3-个拦截坑-waf-cdn-排查">三、比 <code>robots.txt</code> 更隐蔽的 3 个拦截坑（WAF / CDN 排查）</h2>
+<p>很多时候 <code>robots.txt</code> 写的是 <code>Allow: /</code>，但服务器日志里永远看不到 AI 爬虫，通常是因为以下 3 个隐形障碍：</p>
+<ol><li><strong>Cloudflare「AI 爬虫屏蔽」开关默认开启</strong>：检查 Cloudflare 后台 <code>Security → Bots</code> 中是否误开启了 <code>Block AI Scrapers and Crawlers</code>，若是公开引流官网请关闭它，否则 <code>Bytespider</code> / <code>GPTBot</code> 会直接收到 <code>HTTP 403</code>。</li><li><strong>国内云服务器 / 宝塔 WAF 误把 <code>Bytespider</code> 当恶意扫描拦截</strong>：许多防火墙默认规则会把高频抓取的字节爬虫拉黑。建议用命令行模拟 <code>User-Agent</code> 实测返回码：</li></ol>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button type="button" class="copy-btn" data-copy>复制代码</button></div><pre><code class="lang-bash">curl -I -A &quot;Mozilla/5.0 (compatible; Bytespider)&quot; https://your-domain.com/
+curl -I -A &quot;Mozilla/5.0 (compatible; Bingbot/2.0; +http://www.bing.com/bingbot.htm)&quot; https://your-domain.com/</code></pre></div>
+<p>如果返回的不是 <code>HTTP/1.1 200 OK</code> 或 <code>HTTP/2 200</code>，而是 <code>403</code> / <code>444</code> / <code>503</code>（或跳转到 JS 质询页），就必须去防火墙白名单放行。</p>
+<ol><li><strong>Nginx / 后端把 SPA 空壳返回给了爬虫</strong>：如果 <code>curl https://your-domain.com/</code> 拉回来的 HTML 里只有 <code>&lt;div id=&quot;app&quot;&gt;&lt;/div&gt;</code> 和一堆 <code>&lt;script&gt;</code>，没有任何中文正文，大多数轻量级 AI 实时检索爬虫不会花几秒钟去跑无头浏览器渲染，直接判定你的页面为空白页。</li></ol>
+<blockquote><p>快速自测：直接用 <a href="https://geo.bbxxzs.top/check?from=github_docs_robots" target="_blank" rel="noopener noreferrer">免费网站 GEO 体检工具</a> 输入域名，可一次测完 <code>robots.txt</code> 对各大 AI 爬虫的放行状态与静态正文可读性。</p></blockquote>
+    </article>
+
+    <nav class="doc-pager" aria-label="上下篇导航">
+      <a class="pager-card" href="../llms-txt-spec/"><span>← 上一篇</span><strong>/llms.txt 编写规范与多行业实战模板（2026 完整版）</strong></a>
+      <a class="pager-card pager-next" href="../json-ld-brand-schema/"><span>下一篇 →</span><strong>品牌实体 Schema / JSON-LD 结构化数据代码模板大全</strong></a>
+    </nav>
+  </main>
+
+  <aside class="doc-toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <nav class="toc-nav">
+      <a class="toc-link toc-l2" href="#一-国内外主流-ai-搜索与检索爬虫-user-agent-对照表">一、国内外主流 AI 搜索与检索爬虫 User-Agent 对照表</a><a class="toc-link toc-l2" href="#二-3-套可直接复制的-robots-txt-配置模板">二、3 套可直接复制的 robots.txt 配置模板</a><a class="toc-link toc-l3" href="#方案-a-全面拥抱-geo-推荐绝大多数品牌官网与开源文档站">方案 A：全面拥抱 GEO（推荐绝大多数品牌官网与开源文档站）</a><a class="toc-link toc-l3" href="#方案-b-只允许-实时搜索引用-不允许-模型底层训练">方案 B：只允许“实时搜索引用”，不允许“模型底层训练”</a><a class="toc-link toc-l2" href="#三-比-robots-txt-更隐蔽的-3-个拦截坑-waf-cdn-排查">三、比 robots.txt 更隐蔽的 3 个拦截坑（WAF / CDN 排查）</a>
+    </nav>
+  </aside>
+</div>
+
+  
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <strong>GEO 开源实战指南 · Minxi GEO Guide</strong>
+      <p>完全开源、持续更新的国内 6 大 AI 搜索引擎（豆包 / DeepSeek / 腾讯元宝 / Kimi / 通义千问 / 文心一言）GEO 工程规范与实测资料库。</p>
+    </div>
+    <div class="footer-links">
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../sitemap.xml">sitemap.xml</a>
+      <a href="https://github.com/donglin199108-crypto/minxi-geo-guide" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+      <a href="https://gitee.com/dong-purlin/minxi-geo-guide" target="_blank" rel="noopener noreferrer">Gitee 镜像</a>
+      <a href="https://geo.bbxxzs.top/?from=github_docs_footer" target="_blank" rel="noopener noreferrer">珉希GEO 官网</a>
+      <a href="https://geo.bbxxzs.top/check?from=github_docs" target="_blank" rel="noopener noreferrer">免费网站体检</a>
+    </div>
+  </div>
+</footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

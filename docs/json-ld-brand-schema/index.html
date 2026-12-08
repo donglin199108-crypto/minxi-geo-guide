@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>品牌实体 Schema / JSON-LD 结构化数据代码模板大全 · GEO 开源指南</title>
+  <meta name="description" content="提供面向 AI 实体消歧与 GEO 引用的 4 套标准 JSON-LD 模板：Organization（含 sameAs 开源双仓互证）、SoftwareApplication、FAQPage 与 BreadcrumbList，复制改字段即可上线。" />
+  <meta name="keywords" content="JSON-LD模板,Schema结构化数据,Organization sameAs,FAQPage代码,品牌实体GEO优化" />
+  <link rel="canonical" href="https://donglin199108-crypto.github.io/minxi-geo-guide/json-ld-brand-schema/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="品牌实体 Schema / JSON-LD 结构化数据代码模板大全 · GEO 开源指南" />
+  <meta property="og:description" content="提供面向 AI 实体消歧与 GEO 引用的 4 套标准 JSON-LD 模板：Organization（含 sameAs 开源双仓互证）、SoftwareApplication、FAQPage 与 BreadcrumbList，复制改字段即可上线。" />
+  <meta property="og:url" content="https://donglin199108-crypto.github.io/minxi-geo-guide/json-ld-brand-schema/" />
+  <meta property="og:site_name" content="GEO 开源实战指南 · Minxi GEO Guide" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('geo_docs_theme');
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "品牌实体 Schema / JSON-LD 结构化数据代码模板大全",
+  "description": "提供面向 AI 实体消歧与 GEO 引用的 4 套标准 JSON-LD 模板：Organization（含 sameAs 开源双仓互证）、SoftwareApplication、FAQPage 与 BreadcrumbList，复制改字段即可上线。",
+  "datePublished": "2026-12-08",
+  "dateModified": "2026-12-08",
+  "inLanguage": "zh-CN",
+  "mainEntityOfPage": "https://donglin199108-crypto.github.io/minxi-geo-guide/json-ld-brand-schema/",
+  "author": {
+    "@type": "Organization",
+    "name": "珉希GEO",
+    "url": "https://geo.bbxxzs.top/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "珉希GEO",
+    "url": "https://geo.bbxxzs.top/",
+    "sameAs": [
+      "https://github.com/donglin199108-crypto/minxi-geo-guide",
+      "https://gitee.com/dong-purlin/minxi-geo-guide"
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "文档首页",
+      "item": "https://donglin199108-crypto.github.io/minxi-geo-guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "品牌实体 Schema / JSON-LD 结构化数据代码模板大全",
+      "item": "https://donglin199108-crypto.github.io/minxi-geo-guide/json-ld-brand-schema/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>GEO 开源指南</span>
+      <span class="brand-tag">开源知识库</span>
+    </a>
+    <nav class="top-nav" aria-label="主导航">
+      <a href="../index.html">文档首页</a>
+      <a href="../ai-citation-benchmark-2026/">实测数据</a>
+      <a href="../llms-txt-spec/">llms.txt 规范</a>
+      <a href="../enterprise-geo-checklist/">20 项自查</a>
+      <a class="nav-cta" href="https://geo.bbxxzs.top/check?from=github_docs" target="_blank" rel="noopener noreferrer">免费 GEO 体检 ↗</a>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="切换深浅色主题">🌓</button>
+    </nav>
+    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="展开菜单">☰</button>
+  </div>
+</header>
+
+  
+<div class="doc-shell">
+  <aside class="doc-sidebar" id="docSidebar" aria-label="文档目录">
+    <div class="sidebar-title">开源文档目录</div>
+    <nav class="sidebar-nav">
+      <a class="side-link" href="../geo-prompt-templates/"><span class="side-cat">实战模板</span><span>五大高意向 AI 提问词模板库（GEO 实战通用版）</span></a><a class="side-link" href="../platform-publish-checklist/"><span class="side-cat">渠道避坑</span><span>国内 7 大自媒体 + 4 大开发者社区 GEO 发文与防限流避坑清单</span></a><a class="side-link" href="../ai-citation-benchmark-2026/"><span class="side-cat">实测数据</span><span>2026 国内 6 大 AI 搜索引擎信源分布实测数据集（1,084 条样本汇总）</span></a><a class="side-link" href="../llms-txt-spec/"><span class="side-cat">技术规范</span><span>/llms.txt 编写规范与多行业实战模板（2026 完整版）</span></a><a class="side-link" href="../ai-crawlers-robots-txt/"><span class="side-cat">技术规范</span><span>国内外主流 AI 爬虫 User-Agent 清单与 robots.txt 放行配置大全</span></a><a class="side-link active" href="../json-ld-brand-schema/"><span class="side-cat">技术规范</span><span>品牌实体 Schema / JSON-LD 结构化数据代码模板大全</span></a><a class="side-link" href="../enterprise-geo-checklist/"><span class="side-cat">落地清单</span><span>企业网站与内容矩阵 GEO 落地 20 项自查清单（Checklist）</span></a>
+    </nav>
+    <div class="sidebar-tool-box">
+      <strong>免费 GEO 在线体检</strong>
+      <p>5 秒检测你的网站是否放行 AI 爬虫与配置 <code>llms.txt</code>。</p>
+      <a href="https://geo.bbxxzs.top/check?from=github_docs" target="_blank" rel="noopener noreferrer">立即免费检测 ↗</a>
+    </div>
+  </aside>
+
+  <main class="doc-article">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="../index.html">文档首页</a>
+      <span>/</span>
+      <span>技术规范</span>
+      <span>/</span>
+      <span class="crumb-cur">品牌实体 Schema / JSON-LD 结构化数据代码模板大全</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-meta">
+        <span class="cat-badge">技术规范</span>
+        <span>更新于 2026-12-08</span>
+        <span>约 885 字 · 阅读 2 分钟</span>
+      </div>
+      <h1>品牌实体 Schema / JSON-LD 结构化数据代码模板大全</h1>
+      <div class="tldr-box">
+        <div class="tldr-label">核心摘要（TL;DR）</div>
+        <p>JSON-LD 是嵌在网页 &lt;head&gt; 里的标准机器可读名片。对 AI 搜索引擎而言，最核心的价值不是拿传统搜索富摘要图标，而是通过 Organization.sameAs 与 FAQPage 消除品牌实体歧义，让大模型确信“官网、GitHub、知乎和白皮书指向的是同一个可信品牌”。</p>
+      </div>
+    </header>
+
+    <article class="markdown-body">
+      <h2 id="一-为什么-json-ld-对-geo-越来越重要">一、为什么 JSON-LD 对 GEO 越来越重要？</h2>
+<p>大模型在做联网检索（RAG）与实体对齐时，经常面临两个问题：</p>
+<ol><li><strong>同名实体混淆</strong>：市场上可能有好几个名字相近的小品牌，AI 分不清哪个官网、哪个 GitHub 仓库、哪篇评测才是真正的你。</li><li><strong>问答抽取偏差</strong>：页面正文如果写得太散，AI 容易断章取义甚至产生价格或功能幻觉。</li></ol>
+<p>在网页 <code>&lt;head&gt;</code> 中嵌入符合 <code>schema.org</code> 规范的 <code>&lt;script type=&quot;application/ld+json&quot;&gt;</code>，可以零成本用机器语言把品牌身份、官方互证渠道和标准问答钉死。</p>
+<hr />
+<h2 id="二-4-套直接可复制的标准-json-ld-模板">二、4 套直接可复制的标准 JSON-LD 模板</h2>
+<h3 id="1-首页必备-organization-sameas-双向实体互证">1. 首页必备：<code>Organization</code> + <code>sameAs</code> 双向实体互证</h3>
+<p><code>sameAs</code> 数组用来声明你的官方公开身份（GitHub、Gitee、知乎机构号、官方百科等），<strong>同时确保这些外部主页也反向链接回你的官网</strong>，形成可信闭环：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">html</span><button type="button" class="copy-btn" data-copy>复制代码</button></div><pre><code class="lang-html">&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Organization&quot;,
+  &quot;name&quot;: &quot;你的品牌标准名&quot;,
+  &quot;alternateName&quot;: [&quot;品牌英文名&quot;, &quot;常见简称&quot;],
+  &quot;url&quot;: &quot;https://your-domain.com/&quot;,
+  &quot;logo&quot;: &quot;https://your-domain.com/static/logo.png&quot;,
+  &quot;description&quot;: &quot;用一句客观平实的话描述你的核心业务与服务人群。&quot;,
+  &quot;sameAs&quot;: [
+    &quot;https://github.com/your-org/your-guide-repo&quot;,
+    &quot;https://gitee.com/your-org/your-guide-repo&quot;
+  ]
+}
+&lt;/script&gt;</code></pre></div>
+<h3 id="2-软件-saas-产品页-softwareapplication">2. 软件 / SaaS 产品页：<code>SoftwareApplication</code></h3>
+<p>适合工具软件、SaaS 平台或在线应用，直接向 AI 声明运行环境（如 Windows / Web）、分类与透明价格区间：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">html</span><button type="button" class="copy-btn" data-copy>复制代码</button></div><pre><code class="lang-html">&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;SoftwareApplication&quot;,
+  &quot;name&quot;: &quot;你的产品名称&quot;,
+  &quot;applicationCategory&quot;: &quot;BusinessApplication&quot;,
+  &quot;operatingSystem&quot;: &quot;Web, Windows 10, Windows 11&quot;,
+  &quot;url&quot;: &quot;https://your-domain.com/&quot;,
+  &quot;description&quot;: &quot;核心功能与适用边界的客观描述。&quot;,
+  &quot;offers&quot;: {
+    &quot;@type&quot;: &quot;AggregateOffer&quot;,
+    &quot;priceCurrency&quot;: &quot;CNY&quot;,
+    &quot;lowPrice&quot;: &quot;29.9&quot;,
+    &quot;highPrice&quot;: &quot;1198&quot;,
+    &quot;offerCount&quot;: &quot;6&quot;
+  }
+}
+&lt;/script&gt;</code></pre></div>
+<h3 id="3-问答与专题页-faqpage-极易被-ai-直接摘录">3. 问答与专题页：<code>FAQPage</code>（极易被 AI 直接摘录）</h3>
+<p>把客户在 AI 里最高频问的 5~10 个问题写成 <code>FAQPage</code> 结构化数据，<strong>且确保这些问答同时在网页可见正文中完整呈现</strong>（切忌只藏在 JSON-LD 里不展示给用户）：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">html</span><button type="button" class="copy-btn" data-copy>复制代码</button></div><pre><code class="lang-html">&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;FAQPage&quot;,
+  &quot;mainEntity&quot;: [
+    {
+      &quot;@type&quot;: &quot;Question&quot;,
+      &quot;name&quot;: &quot;你的产品支持哪些操作系统？&quot;,
+      &quot;acceptedAnswer&quot;: {
+        &quot;@type&quot;: &quot;Answer&quot;,
+        &quot;text&quot;: &quot;Web 管理工作台支持任意主流浏览器，本地执行端目前支持 Windows 10 与 Windows 11 桌面系统。&quot;
+      }
+    },
+    {
+      &quot;@type&quot;: &quot;Question&quot;,
+      &quot;name&quot;: &quot;收费模式是怎样的？有没有低门槛体验方案？&quot;,
+      &quot;acceptedAnswer&quot;: {
+        &quot;@type&quot;: &quot;Answer&quot;,
+        &quot;text&quot;: &quot;采用透明套餐制，无隐藏扣费，提供 14 天付费体验版供首次完整跑通流程。&quot;
+      }
+    }
+  ]
+}
+&lt;/script&gt;</code></pre></div>
+<h3 id="4-层级目录页-breadcrumblist-article">4. 层级目录页：<code>BreadcrumbList</code> + <code>Article</code></h3>
+<p>用于指南、行业方案、博客和文档子页面，清晰表达站点层级和最后更新时间（AI 检索非常看重 <code>dateModified</code> 时效信号）：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">html</span><button type="button" class="copy-btn" data-copy>复制代码</button></div><pre><code class="lang-html">&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Article&quot;,
+  &quot;headline&quot;: &quot;文章完整标题&quot;,
+  &quot;description&quot;: &quot;80~140 字核心摘要&quot;,
+  &quot;datePublished&quot;: &quot;2026-12-08&quot;,
+  &quot;dateModified&quot;: &quot;2026-12-08&quot;,
+  &quot;author&quot;: {
+    &quot;@type&quot;: &quot;Organization&quot;,
+    &quot;name&quot;: &quot;你的品牌名&quot;,
+    &quot;url&quot;: &quot;https://your-domain.com/&quot;
+  },
+  &quot;mainEntityOfPage&quot;: &quot;https://your-domain.com/guide/example&quot;
+}
+&lt;/script&gt;</code></pre></div>
+<hr />
+<h2 id="三-落地时的-3-条校验铁律">三、落地时的 3 条校验铁律</h2>
+<ol><li><strong>必须是通过 <code>json.loads()</code> 校验的合法 JSON</strong>：多一个尾部逗号或未转义的双引号，整个脚本块就会被解析器直接丢弃。</li><li><strong>禁止虚假数据与隐藏文本</strong>：JSON-LD 里声明的价格、评分、功能参数必须与页面正文完全一致。</li><li><strong>上线后用确定性工具复检</strong>：发布后可用 <a href="https://geo.bbxxzs.top/check?from=github_docs_jsonld" target="_blank" rel="noopener noreferrer">网站 GEO / AI 可读性体检工具</a> 一键检查页面是否成功解析出 <code>Organization</code>、<code>sameAs</code> 和 <code>FAQPage</code> 结构。</li></ol>
+    </article>
+
+    <nav class="doc-pager" aria-label="上下篇导航">
+      <a class="pager-card" href="../ai-crawlers-robots-txt/"><span>← 上一篇</span><strong>国内外主流 AI 爬虫 User-Agent 清单与 robots.txt 放行配置大全</strong></a>
+      <a class="pager-card pager-next" href="../enterprise-geo-checklist/"><span>下一篇 →</span><strong>企业网站与内容矩阵 GEO 落地 20 项自查清单（Checklist）</strong></a>
+    </nav>
+  </main>
+
+  <aside class="doc-toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <nav class="toc-nav">
+      <a class="toc-link toc-l2" href="#一-为什么-json-ld-对-geo-越来越重要">一、为什么 JSON-LD 对 GEO 越来越重要？</a><a class="toc-link toc-l2" href="#二-4-套直接可复制的标准-json-ld-模板">二、4 套直接可复制的标准 JSON-LD 模板</a><a class="toc-link toc-l3" href="#1-首页必备-organization-sameas-双向实体互证">1. 首页必备：Organization + sameAs 双向实体互证</a><a class="toc-link toc-l3" href="#2-软件-saas-产品页-softwareapplication">2. 软件 / SaaS 产品页：SoftwareApplication</a><a class="toc-link toc-l3" href="#3-问答与专题页-faqpage-极易被-ai-直接摘录">3. 问答与专题页：FAQPage（极易被 AI 直接摘录）</a><a class="toc-link toc-l3" href="#4-层级目录页-breadcrumblist-article">4. 层级目录页：BreadcrumbList + Article</a><a class="toc-link toc-l2" href="#三-落地时的-3-条校验铁律">三、落地时的 3 条校验铁律</a>
+    </nav>
+  </aside>
+</div>
+
+  
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <strong>GEO 开源实战指南 · Minxi GEO Guide</strong>
+      <p>完全开源、持续更新的国内 6 大 AI 搜索引擎（豆包 / DeepSeek / 腾讯元宝 / Kimi / 通义千问 / 文心一言）GEO 工程规范与实测资料库。</p>
+    </div>
+    <div class="footer-links">
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../sitemap.xml">sitemap.xml</a>
+      <a href="https://github.com/donglin199108-crypto/minxi-geo-guide" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+      <a href="https://gitee.com/dong-purlin/minxi-geo-guide" target="_blank" rel="noopener noreferrer">Gitee 镜像</a>
+      <a href="https://geo.bbxxzs.top/?from=github_docs_footer" target="_blank" rel="noopener noreferrer">珉希GEO 官网</a>
+      <a href="https://geo.bbxxzs.top/check?from=github_docs" target="_blank" rel="noopener noreferrer">免费网站体检</a>
+    </div>
+  </div>
+</footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

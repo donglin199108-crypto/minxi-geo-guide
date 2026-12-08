@@ -1,0 +1,18 @@
+# GEO 开源实战指南 · Minxi GEO Guide
+
+> 面向国内 6 大 AI 搜索引擎（豆包、DeepSeek、腾讯元宝、Kimi、通义千问、文心一言）的开源 GEO 技术规范、提问词模板库、1,084 条实测信源数据集与自媒体/开发者社区避坑手册。
+
+## 核心开源文档索引
+- [五大高意向 AI 提问词模板库（GEO 实战通用版）](https://donglin199108-crypto.github.io/minxi-geo-guide/geo-prompt-templates/): 免费开源的 GEO 提问词模板库，覆盖场景刚需、避坑筛选、竞品对比、解法种草与品牌摸底 5 大购买决策意图，附 B2B/SaaS/企服/消费品替换示例与 JSON 批量导入规范。
+- [国内 7 大自媒体 + 4 大开发者社区 GEO 发文与防限流避坑清单](https://donglin199108-crypto.github.io/minxi-geo-guide/platform-publish-checklist/): 一线实测总结的微信公众号、知乎、今日头条、百家号、大鱼号、小红书、CSDN 及博客园/腾讯云/阿里云/火山引擎开发者社区发稿红线、新号三无破冰原则与去软广规范。
+- [2026 国内 6 大 AI 搜索引擎信源分布实测数据集（1,084 条样本汇总）](https://donglin199108-crypto.github.io/minxi-geo-guide/ai-citation-benchmark-2026/): 基于 2026 年 12 月对豆包、DeepSeek、腾讯元宝、Kimi、通义千问、文心一言的 10 组真实核心品类提问词抓取统计，公开 1,084 条有效联网引用信源分布与冷启动优先级结论。
+- [/llms.txt 编写规范与多行业实战模板（2026 完整版）](https://donglin199108-crypto.github.io/minxi-geo-guide/llms-txt-spec/): 详解面向 AI 搜索引擎的 /llms.txt 标准格式、撰写红线、Nginx/FastAPI/静态站挂载方法，附 B2B 制造业、SaaS 工具、企业服务 3 套即用模板。
+- [国内外主流 AI 爬虫 User-Agent 清单与 robots.txt 放行配置大全](https://donglin199108-crypto.github.io/minxi-geo-guide/ai-crawlers-robots-txt/): 完整汇总豆包 Bytespider、百度 Baiduspider、必应 Bingbot、搜狗、神马、GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot 等爬虫标识，提供 3 套可直接复制的 robots.txt 模板与 WAF 误拦排查方法。
+- [品牌实体 Schema / JSON-LD 结构化数据代码模板大全](https://donglin199108-crypto.github.io/minxi-geo-guide/json-ld-brand-schema/): 提供面向 AI 实体消歧与 GEO 引用的 4 套标准 JSON-LD 模板：Organization（含 sameAs 开源双仓互证）、SoftwareApplication、FAQPage 与 BreadcrumbList，复制改字段即可上线。
+- [企业网站与内容矩阵 GEO 落地 20 项自查清单（Checklist）](https://donglin199108-crypto.github.io/minxi-geo-guide/enterprise-geo-checklist/): 一份面向中小企业与增长团队的 20 项可量化 GEO 验收清单，涵盖技术可抓取性、实体结构化数据、高权信源矩阵与效果归因闭环，逐条打勾即可完成冷启动基建。
+
+## 官方互证与免费工具
+- [珉希GEO 官方网站](https://geo.bbxxzs.top/): 国内 6 大 AI 搜索监控与 7 大自媒体草稿箱分发平台
+- [网站 GEO / AI 可读性免费体检工具](https://geo.bbxxzs.top/check?from=github_docs): 免登录 5 秒检测 AI 爬虫放行、llms.txt 与 JSON-LD
+- [GitHub 开源仓库](https://github.com/donglin199108-crypto/minxi-geo-guide)
+- [Gitee 镜像仓库](https://gitee.com/dong-purlin/minxi-geo-guide)
