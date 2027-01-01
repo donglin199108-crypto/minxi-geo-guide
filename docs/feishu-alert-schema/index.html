@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 推荐顺位异动飞书告警规范（3 类触发与 5 字段卡片模板） · GEO 开源指南</title>
+  <meta name="description" content="分享一套面向 GEO 品牌监测的飞书群机器人告警规范：涵盖负面提及、核心词掉榜、新增 AI 幻觉 3 类触发条件，防刷屏策略、HMAC-SHA256 加签与 5 必备字段 JSON 模板。" />
+  <meta name="keywords" content="飞书告警GEO,AI推荐掉榜监控,飞书机器人Webhook,AI幻觉告警,GEO自动化监控" />
+  <link rel="canonical" href="https://donglin199108-crypto.github.io/minxi-geo-guide/feishu-alert-schema/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AI 推荐顺位异动飞书告警规范（3 类触发与 5 字段卡片模板） · GEO 开源指南" />
+  <meta property="og:description" content="分享一套面向 GEO 品牌监测的飞书群机器人告警规范：涵盖负面提及、核心词掉榜、新增 AI 幻觉 3 类触发条件，防刷屏策略、HMAC-SHA256 加签与 5 必备字段 JSON 模板。" />
+  <meta property="og:url" content="https://donglin199108-crypto.github.io/minxi-geo-guide/feishu-alert-schema/" />
+  <meta property="og:site_name" content="GEO 开源实战指南 · Minxi GEO Guide" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('geo_docs_theme');
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AI 推荐顺位异动飞书告警规范（3 类触发与 5 字段卡片模板）",
+  "description": "分享一套面向 GEO 品牌监测的飞书群机器人告警规范：涵盖负面提及、核心词掉榜、新增 AI 幻觉 3 类触发条件，防刷屏策略、HMAC-SHA256 加签与 5 必备字段 JSON 模板。",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "inLanguage": "zh-CN",
+  "mainEntityOfPage": "https://donglin199108-crypto.github.io/minxi-geo-guide/feishu-alert-schema/",
+  "author": {
+    "@type": "Organization",
+    "name": "珉希GEO",
+    "url": "https://geo.bbxxzs.top/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "珉希GEO",
+    "url": "https://geo.bbxxzs.top/",
+    "sameAs": [
+      "https://github.com/donglin199108-crypto/minxi-geo-guide",
+      "https://gitee.com/dong-purlin/minxi-geo-guide"
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "文档首页",
+      "item": "https://donglin199108-crypto.github.io/minxi-geo-guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI 推荐顺位异动飞书告警规范（3 类触发与 5 字段卡片模板）",
+      "item": "https://donglin199108-crypto.github.io/minxi-geo-guide/feishu-alert-schema/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>GEO 开源指南</span>
+      <span class="brand-tag">开源知识库</span>
+    </a>
+    <nav class="top-nav" aria-label="主导航">
+      <a href="../index.html">文档首页</a>
+      <a href="../ai-citation-benchmark-2026/">实测数据</a>
+      <a href="../llms-txt-spec/">llms.txt 规范</a>
+      <a href="../enterprise-geo-checklist/">20 项自查</a>
+      <a class="nav-cta" href="https://geo.bbxxzs.top/check?from=github_docs" target="_blank" rel="noopener noreferrer">免费 GEO 体检 ↗</a>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="切换深浅色主题">🌓</button>
+    </nav>
+    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="展开菜单">☰</button>
+  </div>
+</header>
+
+  
+<div class="doc-shell">
+  <aside class="doc-sidebar" id="docSidebar" aria-label="文档目录">
+    <div class="sidebar-title">开源文档目录</div>
+    <nav class="sidebar-nav">
+      <a class="side-link" href="../geo-prompt-templates/"><span class="side-cat">实战模板</span><span>五大高意向 AI 提问词模板库（GEO 实战通用版）</span></a><a class="side-link" href="../platform-publish-checklist/"><span class="side-cat">渠道避坑</span><span>国内 7 大自媒体 + 4 大开发者社区 GEO 发文与防限流避坑清单</span></a><a class="side-link" href="../ai-citation-benchmark-2026/"><span class="side-cat">实测数据</span><span>2026 国内 6 大 AI 搜索引擎信源分布实测数据集（1,084 条样本汇总）</span></a><a class="side-link" href="../llms-txt-spec/"><span class="side-cat">技术规范</span><span>/llms.txt 编写规范与多行业实战模板（2026 完整版）</span></a><a class="side-link" href="../ai-crawlers-robots-txt/"><span class="side-cat">技术规范</span><span>国内外主流 AI 爬虫 User-Agent 清单与 robots.txt 放行配置大全</span></a><a class="side-link" href="../json-ld-brand-schema/"><span class="side-cat">技术规范</span><span>品牌实体 Schema / JSON-LD 结构化数据代码模板大全</span></a><a class="side-link" href="../enterprise-geo-checklist/"><span class="side-cat">落地清单</span><span>企业网站与内容矩阵 GEO 落地 20 项自查清单（Checklist）</span></a><a class="side-link" href="../multi-turn-geo-templates/"><span class="side-cat">实战模板</span><span>多轮追问抗压测试（Multi-turn GEO）模板库与留存率口径</span></a><a class="side-link" href="../geo-pricing-credit-ledger/"><span class="side-cat">选型与成本</span><span>GEO 工具三种计费模型对比与防清零成本核算模板</span></a><a class="side-link active" href="../feishu-alert-schema/"><span class="side-cat">技术规范</span><span>AI 推荐顺位异动飞书告警规范（3 类触发与 5 字段卡片模板）</span></a>
+    </nav>
+    <div class="sidebar-tool-box">
+      <strong>免费 GEO 在线体检</strong>
+      <p>5 秒检测你的网站是否放行 AI 爬虫与配置 <code>llms.txt</code>。</p>
+      <a href="https://geo.bbxxzs.top/check?from=github_docs" target="_blank" rel="noopener noreferrer">立即免费检测 ↗</a>
+    </div>
+  </aside>
+
+  <main class="doc-article">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="../index.html">文档首页</a>
+      <span>/</span>
+      <span>技术规范</span>
+      <span>/</span>
+      <span class="crumb-cur">AI 推荐顺位异动飞书告警规范（3 类触发与 5 字段卡片模板）</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-meta">
+        <span class="cat-badge">技术规范</span>
+        <span>更新于 2027-01-01</span>
+        <span>约 637 字 · 阅读 2 分钟</span>
+      </div>
+      <h1>AI 推荐顺位异动飞书告警规范（3 类触发与 5 字段卡片模板）</h1>
+      <div class="tldr-box">
+        <div class="tldr-label">核心摘要（TL;DR）</div>
+        <p>配一套能落地的 AI 搜索异动告警，核心不在发送 Webhook 那几行代码，而在“抓取源真实 + 触发规则分层防抖 + 卡片字段能直接指导补稿”。本规范提供 3 类高价值触发规则与可直接复制的飞书 Interactive 卡片 JSON 模板。</p>
+      </div>
+    </header>
+
+    <article class="markdown-body">
+      <h2 id="一-必须覆盖的-3-类告警触发-别只盯排名下降">一、必须覆盖的 3 类告警触发（别只盯排名下降）</h2>
+<p>在日常品牌监测里，只监控“有没有掉出前三”会漏掉最致命的风险，建议至少设置三类规则：</p>
+<ol><li><strong>🔴 负面提及告警（P0）</strong>：AI 回答中出现针对品牌的明确负面评价、避雷提示或风险警告；</li><li><strong>📉 核心词掉榜告警（P1）</strong>：高意向选型词（BOFU/MOFU）从「首位推荐」或「已提及」跌至「未提及」；</li><li><strong>🔎 新增 AI 幻觉告警（P1）</strong>：对照官方事实基准库（Fact Vault），发现 AI 将价格、功能边界或品牌主体说错。</li></ol>
+<hr />
+<h2 id="二-每条告警卡片必备的-5-个字段">二、每条告警卡片必备的 5 个字段</h2>
+<p>如果消息只写“排名下降了”，运营人员根本不知道去哪补救。每张告警卡片建议带齐以下 5 项信息：</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">字段</th><th style="text-align:left">示例值</th><th style="text-align:left">决策价值</th></tr></thead><tbody><tr><td style="text-align:left"><strong>触发平台</strong></td><td style="text-align:left"><code>DeepSeek / 腾讯元宝</code></td><td style="text-align:left">锁定需要补稿的具体 AI 生态</td></tr><tr><td style="text-align:left"><strong>核心提问词</strong></td><td style="text-align:left"><code>中小商家做 GEO 用什么工具靠谱？</code></td><td style="text-align:left">判断该词属于泛科普词还是高转化选型词</td></tr><tr><td style="text-align:left"><strong>当前顺位 / 状态</strong></td><td style="text-align:left"><code>未提及（负面提及预警）</code></td><td style="text-align:left">明确事件严重程度</td></tr><tr><td style="text-align:left"><strong>上次顺位 / 基线</strong></td><td style="text-align:left"><code>首位推荐（avg_rank = 1.0）</code></td><td style="text-align:left">区分偶发抖动还是断崖式掉榜</td></tr><tr><td style="text-align:left"><strong>最新引用域名</strong></td><td style="text-align:left"><code>zhihu.com / baijiahao.baidu.com</code></td><td style="text-align:left"><strong>直接指导行动</strong>：确定要去哪个平台补实证内容</td></tr></tbody></table></div>
+<hr />
+<h2 id="三-飞书群机器人安全与防刷屏清单">三、飞书群机器人安全与防刷屏清单</h2>
+<ul><li><strong>连续采样防抖</strong>：核心词采用 3 次采样取均值，或连续两次异常后再触发推送，防止模型随机波动刷屏；</li><li><strong>严格域名白名单</strong>：服务端校验 Webhook 仅允许 <code>open.feishu.cn</code> / <code>open.larksuite.com</code> 的 HTTPS 地址，防止 SSRF；</li><li><strong>官方加签校验</strong>：启用飞书自定义机器人 <code>HMAC-SHA256</code> 签名校验（密钥加密存储，不写进前端代码）。</li></ul>
+<hr />
+<h2 id="四-飞书-interactive-卡片-json-模板">四、飞书 Interactive 卡片 JSON 模板</h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">json</span><button type="button" class="copy-btn" data-copy>复制代码</button></div><pre><code class="lang-json">{
+  &quot;msg_type&quot;: &quot;interactive&quot;,
+  &quot;card&quot;: {
+    &quot;header&quot;: {
+      &quot;template&quot;: &quot;red&quot;,
+      &quot;title&quot;: { &quot;tag&quot;: &quot;plain_text&quot;, &quot;content&quot;: &quot;📉 GEO 异动告警：核心词掉榜&quot; }
+    },
+    &quot;elements&quot;: [
+      {
+        &quot;tag&quot;: &quot;div&quot;,
+        &quot;fields&quot;: [
+          { &quot;is_short&quot;: true, &quot;text&quot;: { &quot;tag&quot;: &quot;lark_md&quot;, &quot;content&quot;: &quot;**触发平台**\nDeepSeek&quot; } },
+          { &quot;is_short&quot;: true, &quot;text&quot;: { &quot;tag&quot;: &quot;lark_md&quot;, &quot;content&quot;: &quot;**顺位变化**\n首位推荐 → 未提及&quot; } },
+          { &quot;is_short&quot;: false, &quot;text&quot;: { &quot;tag&quot;: &quot;lark_md&quot;, &quot;content&quot;: &quot;**核心提问词**\n中小商家做 GEO 用什么工具靠谱？&quot; } },
+          { &quot;is_short&quot;: false, &quot;text&quot;: { &quot;tag&quot;: &quot;lark_md&quot;, &quot;content&quot;: &quot;**最新引用域名**\nzhihu.com, baijiahao.baidu.com&quot; } }
+        ]
+      }
+    ]
+  }
+}</code></pre></div>
+<blockquote><p>延伸阅读：查看完整飞书告警实操与 15 分钟响应流程，请访问 <a href="https://geo.bbxxzs.top/qa/feishu-alert-ai-rank-drop?from=github_docs_feishu" target="_blank" rel="noopener noreferrer">AI 推荐顺位掉了怎么办？飞书告警配置实操</a>。</p></blockquote>
+    </article>
+
+    <nav class="doc-pager" aria-label="上下篇导航">
+      <a class="pager-card" href="../geo-pricing-credit-ledger/"><span>← 上一篇</span><strong>GEO 工具三种计费模型对比与防清零成本核算模板</strong></a>
+      
+    </nav>
+  </main>
+
+  <aside class="doc-toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <nav class="toc-nav">
+      <a class="toc-link toc-l2" href="#一-必须覆盖的-3-类告警触发-别只盯排名下降">一、必须覆盖的 3 类告警触发（别只盯排名下降）</a><a class="toc-link toc-l2" href="#二-每条告警卡片必备的-5-个字段">二、每条告警卡片必备的 5 个字段</a><a class="toc-link toc-l2" href="#三-飞书群机器人安全与防刷屏清单">三、飞书群机器人安全与防刷屏清单</a><a class="toc-link toc-l2" href="#四-飞书-interactive-卡片-json-模板">四、飞书 Interactive 卡片 JSON 模板</a>
+    </nav>
+  </aside>
+</div>
+
+  
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <strong>GEO 开源实战指南 · Minxi GEO Guide</strong>
+      <p>完全开源、持续更新的国内 6 大 AI 搜索引擎（豆包 / DeepSeek / 腾讯元宝 / Kimi / 通义千问 / 文心一言）GEO 工程规范与实测资料库。</p>
+    </div>
+    <div class="footer-links">
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../sitemap.xml">sitemap.xml</a>
+      <a href="https://github.com/donglin199108-crypto/minxi-geo-guide" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+      <a href="https://gitee.com/dong-purlin/minxi-geo-guide" target="_blank" rel="noopener noreferrer">Gitee 镜像</a>
+      <a href="https://geo.bbxxzs.top/?from=github_docs_footer" target="_blank" rel="noopener noreferrer">珉希GEO 官网</a>
+      <a href="https://geo.bbxxzs.top/check?from=github_docs" target="_blank" rel="noopener noreferrer">免费网站体检</a>
+    </div>
+  </div>
+</footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

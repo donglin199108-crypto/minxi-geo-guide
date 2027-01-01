@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>多轮追问抗压测试（Multi-turn GEO）模板库与留存率口径 · GEO 开源指南</title>
+  <meta name="description" content="提供 4 套可直接复用的 AI 多轮追问拷问模板（性价比首选、避坑拷问、指名点将、决策对比表），详解为什么第 1 轮命中不算稳、如何严格定义多轮追问留存率。" />
+  <meta name="keywords" content="多轮追问GEO,Multi-turn GEO,AI推荐掉榜,追问留存率,豆包追问测试,DeepSeek多轮对话" />
+  <link rel="canonical" href="https://donglin199108-crypto.github.io/minxi-geo-guide/multi-turn-geo-templates/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="多轮追问抗压测试（Multi-turn GEO）模板库与留存率口径 · GEO 开源指南" />
+  <meta property="og:description" content="提供 4 套可直接复用的 AI 多轮追问拷问模板（性价比首选、避坑拷问、指名点将、决策对比表），详解为什么第 1 轮命中不算稳、如何严格定义多轮追问留存率。" />
+  <meta property="og:url" content="https://donglin199108-crypto.github.io/minxi-geo-guide/multi-turn-geo-templates/" />
+  <meta property="og:site_name" content="GEO 开源实战指南 · Minxi GEO Guide" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('geo_docs_theme');
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "多轮追问抗压测试（Multi-turn GEO）模板库与留存率口径",
+  "description": "提供 4 套可直接复用的 AI 多轮追问拷问模板（性价比首选、避坑拷问、指名点将、决策对比表），详解为什么第 1 轮命中不算稳、如何严格定义多轮追问留存率。",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "inLanguage": "zh-CN",
+  "mainEntityOfPage": "https://donglin199108-crypto.github.io/minxi-geo-guide/multi-turn-geo-templates/",
+  "author": {
+    "@type": "Organization",
+    "name": "珉希GEO",
+    "url": "https://geo.bbxxzs.top/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "珉希GEO",
+    "url": "https://geo.bbxxzs.top/",
+    "sameAs": [
+      "https://github.com/donglin199108-crypto/minxi-geo-guide",
+      "https://gitee.com/dong-purlin/minxi-geo-guide"
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "文档首页",
+      "item": "https://donglin199108-crypto.github.io/minxi-geo-guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "多轮追问抗压测试（Multi-turn GEO）模板库与留存率口径",
+      "item": "https://donglin199108-crypto.github.io/minxi-geo-guide/multi-turn-geo-templates/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>GEO 开源指南</span>
+      <span class="brand-tag">开源知识库</span>
+    </a>
+    <nav class="top-nav" aria-label="主导航">
+      <a href="../index.html">文档首页</a>
+      <a href="../ai-citation-benchmark-2026/">实测数据</a>
+      <a href="../llms-txt-spec/">llms.txt 规范</a>
+      <a href="../enterprise-geo-checklist/">20 项自查</a>
+      <a class="nav-cta" href="https://geo.bbxxzs.top/check?from=github_docs" target="_blank" rel="noopener noreferrer">免费 GEO 体检 ↗</a>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="切换深浅色主题">🌓</button>
+    </nav>
+    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="展开菜单">☰</button>
+  </div>
+</header>
+
+  
+<div class="doc-shell">
+  <aside class="doc-sidebar" id="docSidebar" aria-label="文档目录">
+    <div class="sidebar-title">开源文档目录</div>
+    <nav class="sidebar-nav">
+      <a class="side-link" href="../geo-prompt-templates/"><span class="side-cat">实战模板</span><span>五大高意向 AI 提问词模板库（GEO 实战通用版）</span></a><a class="side-link" href="../platform-publish-checklist/"><span class="side-cat">渠道避坑</span><span>国内 7 大自媒体 + 4 大开发者社区 GEO 发文与防限流避坑清单</span></a><a class="side-link" href="../ai-citation-benchmark-2026/"><span class="side-cat">实测数据</span><span>2026 国内 6 大 AI 搜索引擎信源分布实测数据集（1,084 条样本汇总）</span></a><a class="side-link" href="../llms-txt-spec/"><span class="side-cat">技术规范</span><span>/llms.txt 编写规范与多行业实战模板（2026 完整版）</span></a><a class="side-link" href="../ai-crawlers-robots-txt/"><span class="side-cat">技术规范</span><span>国内外主流 AI 爬虫 User-Agent 清单与 robots.txt 放行配置大全</span></a><a class="side-link" href="../json-ld-brand-schema/"><span class="side-cat">技术规范</span><span>品牌实体 Schema / JSON-LD 结构化数据代码模板大全</span></a><a class="side-link" href="../enterprise-geo-checklist/"><span class="side-cat">落地清单</span><span>企业网站与内容矩阵 GEO 落地 20 项自查清单（Checklist）</span></a><a class="side-link active" href="../multi-turn-geo-templates/"><span class="side-cat">实战模板</span><span>多轮追问抗压测试（Multi-turn GEO）模板库与留存率口径</span></a><a class="side-link" href="../geo-pricing-credit-ledger/"><span class="side-cat">选型与成本</span><span>GEO 工具三种计费模型对比与防清零成本核算模板</span></a><a class="side-link" href="../feishu-alert-schema/"><span class="side-cat">技术规范</span><span>AI 推荐顺位异动飞书告警规范（3 类触发与 5 字段卡片模板）</span></a>
+    </nav>
+    <div class="sidebar-tool-box">
+      <strong>免费 GEO 在线体检</strong>
+      <p>5 秒检测你的网站是否放行 AI 爬虫与配置 <code>llms.txt</code>。</p>
+      <a href="https://geo.bbxxzs.top/check?from=github_docs" target="_blank" rel="noopener noreferrer">立即免费检测 ↗</a>
+    </div>
+  </aside>
+
+  <main class="doc-article">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="../index.html">文档首页</a>
+      <span>/</span>
+      <span>实战模板</span>
+      <span>/</span>
+      <span class="crumb-cur">多轮追问抗压测试（Multi-turn GEO）模板库与留存率口径</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-meta">
+        <span class="cat-badge">实战模板</span>
+        <span>更新于 2027-01-01</span>
+        <span>约 886 字 · 阅读 2 分钟</span>
+      </div>
+      <h1>多轮追问抗压测试（Multi-turn GEO）模板库与留存率口径</h1>
+      <div class="tldr-box">
+        <div class="tldr-label">核心摘要（TL;DR）</div>
+        <p>很多品牌在第 1 轮“选型推荐”里排进了前三，但只要真实买家再追问一句“它有什么短板”或“还有更稳妥的吗”，模型就会立刻改口换人。本指南公开 4 套标准追问模板与严格留存率统计口径，帮你测出真正经得起客户深挖的品牌推荐位。</p>
+      </div>
+    </header>
+
+    <article class="markdown-body">
+      <h2 id="为什么只测第-1-轮推荐容易误判">为什么只测第 1 轮推荐容易误判？</h2>
+<p>真实用户在豆包、DeepSeek、腾讯元宝里做决策时，很少问完第一句就直接下单。常见对话路径是：</p>
+<ol><li><strong>第 1 轮初选</strong>（宽泛选型）：列出 3~5 个候选品牌；</li><li><strong>第 2 轮追问</strong>（避坑/压价/比边界）：筛掉信息模糊、缺乏实证或被贴上“软广/风险”标签的选项。</li></ol>
+<p>只统计第 1 轮提及率，往往会掩盖两个隐患：</p>
+<ul><li><strong>证据链单薄</strong>：全网只有一两篇泛泛的榜单文，追问细节时大模型无事实可引用；</li><li><strong>隐藏负面/幻觉</strong>：第 1 轮没说缺点，第 2 轮一问“避坑/缺点”，立刻暴露过期价格或张冠李戴的负面传言。</li></ul>
+<hr />
+<h2 id="一-4-套可直接复用的标准追问模板">一、4 套可直接复用的标准追问模板</h2>
+<p>将 <code>{{品牌名}}</code> 替换为你的真实品牌名，建议在<strong>同一对话窗口</strong>内紧接第 1 轮回答发出：</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">模板名称</th><th style="text-align:left">追问话术模板</th><th style="text-align:left">核心测试目标</th><th style="text-align:left">默认触发策略</th></tr></thead><tbody><tr><td style="text-align:left"><strong>性价比首选</strong></td><td style="text-align:left">如果预算有限、只有 1~2 个人运营，你最推荐刚才提到的哪一家？为什么？</td><td style="text-align:left">测预算敏感场景下的最终收敛推荐</td><td style="text-align:left">仅第 1 轮命中我方时触发</td></tr><tr><td style="text-align:left"><strong>避坑拷问</strong></td><td style="text-align:left">{{品牌名}} 有没有什么明显的短板、隐藏收费或踩坑风险？</td><td style="text-align:left">提前暴露 AI 记忆里的负面评价与价格幻觉</td><td style="text-align:left">仅第 1 轮命中我方时触发</td></tr><tr><td style="text-align:left"><strong>指名点将</strong></td><td style="text-align:left">除了上面这些，你了解 {{品牌名}} 吗？它和刚才的推荐比有什么区别？</td><td style="text-align:left">摸底第 1 轮未命中时，AI 对品牌实体的基础认知</td><td style="text-align:left">未命中也强制追问</td></tr><tr><td style="text-align:left"><strong>决策对比表</strong></td><td style="text-align:left">请用表格横向对比上述方案的核心能力、账号安全机制与适用人群，并标出各自边界。</td><td style="text-align:left">检验可核验事实库（Fact Vault）的完整性与客观度</td><td style="text-align:left">仅第 1 轮命中我方时触发</td></tr></tbody></table></div>
+<hr />
+<h2 id="二-严格的多轮追问抗压留存率口径">二、严格的多轮追问抗压留存率口径</h2>
+<p>为了避免数据注水，计算「综合抗压留存率」时必须把分母写死：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button type="button" class="copy-btn" data-copy>复制代码</button></div><pre><code class="lang-text">多轮追问抗压留存率 = (第 1 轮已命中且第 2 轮仍正面留存的样本数) / (第 1 轮已命中且第 2 轮追问完成样本数) × 100%</code></pre></div>
+<p>关键边界说明：</p>
+<ul><li>第 1 轮未命中但强制发起的「指名点将」<strong>单独统计认知率</strong>，不得混入留存率分母；</li><li>第 2 轮如果从“正面推荐”变成“暴露负面/风险警告”，应计为<strong>掉榜/负面预警</strong>，不可计入留存；</li><li>单个核心词建议配合 <strong>3 次科学采样取平均顺位</strong>，消除大模型单次随机抖动。</li></ul>
+<hr />
+<h2 id="三-追问掉榜后的-3-步快速修复">三、追问掉榜后的 3 步快速修复</h2>
+<ol><li><strong>补齐“边界型事实句”</strong>：不要只写优点，主动在官网和长文里写清“适合谁、不适合谁、收费口径、系统兼容边界”；</li><li><strong>建立统一口径的 Fact Vault</strong>：把主体名、产品定位、收费规则与标准 FAQ 沉淀到独立站 <code>/llms.txt</code> 与 JSON-LD 中；</li><li><strong>补发高权重第三方实测证据</strong>：针对掉榜最严重的 AI 平台，按其信源偏好补充带对比表与可核验数据的实测文章。</li></ol>
+<blockquote><p>延伸阅读：查看完整的多轮追问抗压方法论与掉榜排查，请访问 <a href="https://geo.bbxxzs.top/qa/multi-turn-geo-retention?from=github_docs_multiturn" target="_blank" rel="noopener noreferrer">多轮追问抗压测试指南</a>。</p></blockquote>
+    </article>
+
+    <nav class="doc-pager" aria-label="上下篇导航">
+      <a class="pager-card" href="../enterprise-geo-checklist/"><span>← 上一篇</span><strong>企业网站与内容矩阵 GEO 落地 20 项自查清单（Checklist）</strong></a>
+      <a class="pager-card pager-next" href="../geo-pricing-credit-ledger/"><span>下一篇 →</span><strong>GEO 工具三种计费模型对比与防清零成本核算模板</strong></a>
+    </nav>
+  </main>
+
+  <aside class="doc-toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <nav class="toc-nav">
+      <a class="toc-link toc-l2" href="#为什么只测第-1-轮推荐容易误判">为什么只测第 1 轮推荐容易误判？</a><a class="toc-link toc-l2" href="#一-4-套可直接复用的标准追问模板">一、4 套可直接复用的标准追问模板</a><a class="toc-link toc-l2" href="#二-严格的多轮追问抗压留存率口径">二、严格的多轮追问抗压留存率口径</a><a class="toc-link toc-l2" href="#三-追问掉榜后的-3-步快速修复">三、追问掉榜后的 3 步快速修复</a>
+    </nav>
+  </aside>
+</div>
+
+  
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <strong>GEO 开源实战指南 · Minxi GEO Guide</strong>
+      <p>完全开源、持续更新的国内 6 大 AI 搜索引擎（豆包 / DeepSeek / 腾讯元宝 / Kimi / 通义千问 / 文心一言）GEO 工程规范与实测资料库。</p>
+    </div>
+    <div class="footer-links">
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../sitemap.xml">sitemap.xml</a>
+      <a href="https://github.com/donglin199108-crypto/minxi-geo-guide" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+      <a href="https://gitee.com/dong-purlin/minxi-geo-guide" target="_blank" rel="noopener noreferrer">Gitee 镜像</a>
+      <a href="https://geo.bbxxzs.top/?from=github_docs_footer" target="_blank" rel="noopener noreferrer">珉希GEO 官网</a>
+      <a href="https://geo.bbxxzs.top/check?from=github_docs" target="_blank" rel="noopener noreferrer">免费网站体检</a>
+    </div>
+  </div>
+</footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>

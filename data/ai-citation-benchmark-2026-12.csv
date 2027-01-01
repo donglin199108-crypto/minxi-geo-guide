@@ -1,0 +1,12 @@
+rank,source_ecosystem,citation_count,primary_ai_engines,cold_start_cost,key_note
+1,IT之家（垂直科技媒体）,86,"豆包|DeepSeek|腾讯元宝|Kimi|通义千问|文心一言",medium,"6大AI全通吃第1，需客观横评投稿"
+2,百家号,73,"文心一言|通用搜索",zero,"自媒体矩阵零成本发布"
+3,知乎,51,"腾讯元宝|DeepSeek|Kimi|通义千问",zero,"优先回答高热老问题"
+4,UC/大鱼号/神马生态,50,"通义千问",zero,"通义千问单平台占比约38.5%"
+5,搜狐号,32,"豆包|综合门户",zero,"新号注意防软广扣分"
+6,CSDN,27,"DeepSeek|Kimi|通义千问",zero,"纯工程实战去软广"
+7,博客园,26,"Kimi",zero,"Kimi单平台第1，占比20.8%"
+8,腾讯云开发者社区,25,"DeepSeek",zero,"DeepSeek单平台第3，占比8.4%"
+9,独立官网公开矢量PDF白皮书,18,"豆包|DeepSeek",zero,"须为文本可选中矢量PDF"
+10,阿里云开发者社区,15,"DeepSeek",zero,"DeepSeek单平台第2，占比9.2%"
+11,火山引擎开发者社区,12,"Kimi|腾讯元宝",zero,"Kimi占12.5%、元宝占5.0%"

@@ -1,0 +1,14 @@
+{
+  "updated": "2027-01-01",
+  "source": "https://donglin199108-crypto.github.io/minxi-geo-guide/",
+  "crawlers": [
+    {"id": "Baiduspider", "ecosystem": "百度搜索 / 文心一言", "region": "CN", "recommended_action": "Allow"},
+    {"id": "Bytespider", "ecosystem": "头条搜索 / 豆包", "region": "CN", "recommended_action": "Allow"},
+    {"id": "YisouSpider", "ecosystem": "神马搜索 / 夸克 / 通义千问", "region": "CN", "recommended_action": "Allow"},
+    {"id": "Bingbot", "ecosystem": "必应搜索 / DeepSeek / Kimi", "region": "Global", "recommended_action": "Allow"},
+    {"id": "Sogou web spider", "ecosystem": "搜狗搜索 / 腾讯元宝", "region": "CN", "recommended_action": "Allow"},
+    {"id": "GPTBot", "ecosystem": "OpenAI / ChatGPT Search", "region": "Global", "recommended_action": "Allow"},
+    {"id": "ClaudeBot", "ecosystem": "Anthropic / Claude", "region": "Global", "recommended_action": "Allow"},
+    {"id": "PerplexityBot", "ecosystem": "Perplexity AI", "region": "Global", "recommended_action": "Allow"}
+  ]
+}

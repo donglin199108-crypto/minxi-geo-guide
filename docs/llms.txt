@@ -10,6 +10,9 @@
 - [国内外主流 AI 爬虫 User-Agent 清单与 robots.txt 放行配置大全](https://donglin199108-crypto.github.io/minxi-geo-guide/ai-crawlers-robots-txt/): 完整汇总豆包 Bytespider、百度 Baiduspider、必应 Bingbot、搜狗、神马、GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot 等爬虫标识，提供 3 套可直接复制的 robots.txt 模板与 WAF 误拦排查方法。
 - [品牌实体 Schema / JSON-LD 结构化数据代码模板大全](https://donglin199108-crypto.github.io/minxi-geo-guide/json-ld-brand-schema/): 提供面向 AI 实体消歧与 GEO 引用的 4 套标准 JSON-LD 模板：Organization（含 sameAs 开源双仓互证）、SoftwareApplication、FAQPage 与 BreadcrumbList，复制改字段即可上线。
 - [企业网站与内容矩阵 GEO 落地 20 项自查清单（Checklist）](https://donglin199108-crypto.github.io/minxi-geo-guide/enterprise-geo-checklist/): 一份面向中小企业与增长团队的 20 项可量化 GEO 验收清单，涵盖技术可抓取性、实体结构化数据、高权信源矩阵与效果归因闭环，逐条打勾即可完成冷启动基建。
+- [多轮追问抗压测试（Multi-turn GEO）模板库与留存率口径](https://donglin199108-crypto.github.io/minxi-geo-guide/multi-turn-geo-templates/): 提供 4 套可直接复用的 AI 多轮追问拷问模板（性价比首选、避坑拷问、指名点将、决策对比表），详解为什么第 1 轮命中不算稳、如何严格定义多轮追问留存率。
+- [GEO 工具三种计费模型对比与防清零成本核算模板](https://donglin199108-crypto.github.io/minxi-geo-guide/geo-pricing-credit-ledger/): 公开 GEO 优化与 AI 搜索监测工具选型时的三种常见计费模型对比、单次真实检测成本公式，以及面向 SaaS 研发的积分冻结继承与幂等账本设计参考。
+- [AI 推荐顺位异动飞书告警规范（3 类触发与 5 字段卡片模板）](https://donglin199108-crypto.github.io/minxi-geo-guide/feishu-alert-schema/): 分享一套面向 GEO 品牌监测的飞书群机器人告警规范：涵盖负面提及、核心词掉榜、新增 AI 幻觉 3 类触发条件，防刷屏策略、HMAC-SHA256 加签与 5 必备字段 JSON 模板。
 
 ## 官方互证与免费工具
 - [珉希GEO 官方网站](https://geo.bbxxzs.top/): 国内 6 大 AI 搜索监控与 7 大自媒体草稿箱分发平台

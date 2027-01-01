@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEO 工具三种计费模型对比与防清零成本核算模板 · GEO 开源指南</title>
+  <meta name="description" content="公开 GEO 优化与 AI 搜索监测工具选型时的三种常见计费模型对比、单次真实检测成本公式，以及面向 SaaS 研发的积分冻结继承与幂等账本设计参考。" />
+  <meta name="keywords" content="GEO工具计费,GEO积分清零,AI搜索监测成本,积分账本幂等,GEO选型公式" />
+  <link rel="canonical" href="https://donglin199108-crypto.github.io/minxi-geo-guide/geo-pricing-credit-ledger/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="GEO 工具三种计费模型对比与防清零成本核算模板 · GEO 开源指南" />
+  <meta property="og:description" content="公开 GEO 优化与 AI 搜索监测工具选型时的三种常见计费模型对比、单次真实检测成本公式，以及面向 SaaS 研发的积分冻结继承与幂等账本设计参考。" />
+  <meta property="og:url" content="https://donglin199108-crypto.github.io/minxi-geo-guide/geo-pricing-credit-ledger/" />
+  <meta property="og:site_name" content="GEO 开源实战指南 · Minxi GEO Guide" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script>
+    (function(){
+      var t = localStorage.getItem('geo_docs_theme');
+      if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "GEO 工具三种计费模型对比与防清零成本核算模板",
+  "description": "公开 GEO 优化与 AI 搜索监测工具选型时的三种常见计费模型对比、单次真实检测成本公式，以及面向 SaaS 研发的积分冻结继承与幂等账本设计参考。",
+  "datePublished": "2027-01-01",
+  "dateModified": "2027-01-01",
+  "inLanguage": "zh-CN",
+  "mainEntityOfPage": "https://donglin199108-crypto.github.io/minxi-geo-guide/geo-pricing-credit-ledger/",
+  "author": {
+    "@type": "Organization",
+    "name": "珉希GEO",
+    "url": "https://geo.bbxxzs.top/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "珉希GEO",
+    "url": "https://geo.bbxxzs.top/",
+    "sameAs": [
+      "https://github.com/donglin199108-crypto/minxi-geo-guide",
+      "https://gitee.com/dong-purlin/minxi-geo-guide"
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "文档首页",
+      "item": "https://donglin199108-crypto.github.io/minxi-geo-guide/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "GEO 工具三种计费模型对比与防清零成本核算模板",
+      "item": "https://donglin199108-crypto.github.io/minxi-geo-guide/geo-pricing-credit-ledger/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>GEO 开源指南</span>
+      <span class="brand-tag">开源知识库</span>
+    </a>
+    <nav class="top-nav" aria-label="主导航">
+      <a href="../index.html">文档首页</a>
+      <a href="../ai-citation-benchmark-2026/">实测数据</a>
+      <a href="../llms-txt-spec/">llms.txt 规范</a>
+      <a href="../enterprise-geo-checklist/">20 项自查</a>
+      <a class="nav-cta" href="https://geo.bbxxzs.top/check?from=github_docs" target="_blank" rel="noopener noreferrer">免费 GEO 体检 ↗</a>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="切换深浅色主题">🌓</button>
+    </nav>
+    <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="展开菜单">☰</button>
+  </div>
+</header>
+
+  
+<div class="doc-shell">
+  <aside class="doc-sidebar" id="docSidebar" aria-label="文档目录">
+    <div class="sidebar-title">开源文档目录</div>
+    <nav class="sidebar-nav">
+      <a class="side-link" href="../geo-prompt-templates/"><span class="side-cat">实战模板</span><span>五大高意向 AI 提问词模板库（GEO 实战通用版）</span></a><a class="side-link" href="../platform-publish-checklist/"><span class="side-cat">渠道避坑</span><span>国内 7 大自媒体 + 4 大开发者社区 GEO 发文与防限流避坑清单</span></a><a class="side-link" href="../ai-citation-benchmark-2026/"><span class="side-cat">实测数据</span><span>2026 国内 6 大 AI 搜索引擎信源分布实测数据集（1,084 条样本汇总）</span></a><a class="side-link" href="../llms-txt-spec/"><span class="side-cat">技术规范</span><span>/llms.txt 编写规范与多行业实战模板（2026 完整版）</span></a><a class="side-link" href="../ai-crawlers-robots-txt/"><span class="side-cat">技术规范</span><span>国内外主流 AI 爬虫 User-Agent 清单与 robots.txt 放行配置大全</span></a><a class="side-link" href="../json-ld-brand-schema/"><span class="side-cat">技术规范</span><span>品牌实体 Schema / JSON-LD 结构化数据代码模板大全</span></a><a class="side-link" href="../enterprise-geo-checklist/"><span class="side-cat">落地清单</span><span>企业网站与内容矩阵 GEO 落地 20 项自查清单（Checklist）</span></a><a class="side-link" href="../multi-turn-geo-templates/"><span class="side-cat">实战模板</span><span>多轮追问抗压测试（Multi-turn GEO）模板库与留存率口径</span></a><a class="side-link active" href="../geo-pricing-credit-ledger/"><span class="side-cat">选型与成本</span><span>GEO 工具三种计费模型对比与防清零成本核算模板</span></a><a class="side-link" href="../feishu-alert-schema/"><span class="side-cat">技术规范</span><span>AI 推荐顺位异动飞书告警规范（3 类触发与 5 字段卡片模板）</span></a>
+    </nav>
+    <div class="sidebar-tool-box">
+      <strong>免费 GEO 在线体检</strong>
+      <p>5 秒检测你的网站是否放行 AI 爬虫与配置 <code>llms.txt</code>。</p>
+      <a href="https://geo.bbxxzs.top/check?from=github_docs" target="_blank" rel="noopener noreferrer">立即免费检测 ↗</a>
+    </div>
+  </aside>
+
+  <main class="doc-article">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <a href="../index.html">文档首页</a>
+      <span>/</span>
+      <span>选型与成本</span>
+      <span>/</span>
+      <span class="crumb-cur">GEO 工具三种计费模型对比与防清零成本核算模板</span>
+    </nav>
+
+    <header class="article-header">
+      <div class="article-meta">
+        <span class="cat-badge">选型与成本</span>
+        <span>更新于 2027-01-01</span>
+        <span>约 766 字 · 阅读 2 分钟</span>
+      </div>
+      <h1>GEO 工具三种计费模型对比与防清零成本核算模板</h1>
+      <div class="tldr-box">
+        <div class="tldr-label">核心摘要（TL;DR）</div>
+        <p>很多团队挑 GEO 工具时只看月费标价，忽视了“计价单位不统一”与“到期清零条款”。比价前先把公式「提问词数量 × AI 平台数 × 采样轮次」写死，同时核对高频抓取与分发是否 0 积分免费、剩余额度是清零还是冻结继承、以及上游失败是否自动退分。</p>
+      </div>
+    </header>
+
+    <article class="markdown-body">
+      <h2 id="一-比价前先算清这条核心公式">一、比价前先算清这条核心公式</h2>
+<p>不同厂商同样标价 ¥99/月，摊到单次检测的真实成本可能相差十几倍。选型时请先按你的实际巡检规模代入计算：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button type="button" class="copy-btn" data-copy>复制代码</button></div><pre><code class="lang-text">单轮监测抓取总量 = 提问词数量 × 覆盖 AI 平台数 × 单词采样轮次</code></pre></div>
+<p>举例：如果你要追踪 <strong>30 个核心提问词 × 6 大国产 AI 平台 × 每词 3 次科学采样</strong>，跑完一轮基线就是 <strong>540 次</strong> 真实网页端对话抓取。如果每周复测一次，单月抓取量就是 <strong>2,160 次</strong>。</p>
+<hr />
+<h2 id="二-三种常见计费模型横向对照">二、三种常见计费模型横向对照</h2>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">计费模型</th><th style="text-align:left">成本结构特点</th><th style="text-align:left">到期未用完额度怎么算</th><th style="text-align:left">适合团队</th></tr></thead><tbody><tr><td style="text-align:left"><strong>固定周期打包（清零制）</strong></td><td style="text-align:left">按月/年打包固定配额，监控与写稿常捆绑计费</td><td style="text-align:left">周期结束直接归零</td><td style="text-align:left">消耗极稳定、每月能用满额度的成熟大团队</td></tr><tr><td style="text-align:left"><strong>纯按次/任务后付费</strong></td><td style="text-align:left">每次抓词或生稿单独扣费，高频复测成本线性放大</td><td style="text-align:left">按月结算或余额制，低频省心但批量巡检肉疼</td><td style="text-align:left">偶尔摸底一次、不做持续追踪的临时需求</td></tr><tr><td style="text-align:left"><strong>订阅 + 冻结继承积分</strong></td><td style="text-align:left">本地抓取与草稿箱分发 0 积分免费，仅大模型调用透明扣分</td><td style="text-align:left">到期自动冻结留存，续费任意正式版立即全额解冻</td><td style="text-align:left">中小商家、个人 IP、独立开发者与工作室</td></tr></tbody></table></div>
+<hr />
+<h2 id="三-中小团队低成本验真的-三层拆分法">三、中小团队低成本验真的“三层拆分法”</h2>
+<p>避免一上来就签年度全托管大框，建议把预算与动作拆成三层推进：</p>
+<ol><li><strong>看一眼（基线摸底）</strong>：先用极低门槛跑 30 天（20~30 个真实提问词），看清 6 大 AI 当前是否提及品牌及引用了哪些域名；</li><li><strong>查错（诊断纠偏）</strong>：对照品牌官方事实基准库识别 AI 认知偏差/幻觉，锁定竞品占坑的高权靶点；</li><li><strong>追三个月（闭环复测）</strong>：按单平台近 7 天 ≤3 篇、间隔 ≥48h 的白帽节拍分发内容，按月复测收录、初选与追问留存率。</li></ol>
+<hr />
+<h2 id="四-给-saas-开发者的账本设计参考-幂等与失败补偿">四、给 SaaS 开发者的账本设计参考（幂等与失败补偿）</h2>
+<p>自建 GEO 或 AI 内容平台时，切忌用一个可变余额字段直接扣减，建议坚持三条工程底线：</p>
+<ul><li><strong>独立不可变流水账本（Credit Ledger）</strong>：每笔扣减、赠送、退款、冻结均记录 <code>delta</code>、<code>reason</code>、<code>task_id</code> 与操作后余额，支持对账审计；</li><li><strong>业务幂等键（Idempotency Key）</strong>：网络超时重试时按 <code>(tenant_id, task_id, action)</code> 唯一约束防重复扣费；</li><li><strong>授权周期与资产所有权解耦</strong>：套餐到期仅将账号切为冻结/只读状态，不执行余额清零定时任务，续费后无损恢复。</li></ul>
+<blockquote><p>延伸阅读：查看完整版计费模型解析与 FAQ，请访问 <a href="https://geo.bbxxzs.top/qa/geo-pricing-models-credit-freeze?from=github_docs_pricing" target="_blank" rel="noopener noreferrer">GEO 工具三种计费模型与防清零核算指南</a>。</p></blockquote>
+    </article>
+
+    <nav class="doc-pager" aria-label="上下篇导航">
+      <a class="pager-card" href="../multi-turn-geo-templates/"><span>← 上一篇</span><strong>多轮追问抗压测试（Multi-turn GEO）模板库与留存率口径</strong></a>
+      <a class="pager-card pager-next" href="../feishu-alert-schema/"><span>下一篇 →</span><strong>AI 推荐顺位异动飞书告警规范（3 类触发与 5 字段卡片模板）</strong></a>
+    </nav>
+  </main>
+
+  <aside class="doc-toc" aria-label="本页目录">
+    <div class="toc-title">本页目录</div>
+    <nav class="toc-nav">
+      <a class="toc-link toc-l2" href="#一-比价前先算清这条核心公式">一、比价前先算清这条核心公式</a><a class="toc-link toc-l2" href="#二-三种常见计费模型横向对照">二、三种常见计费模型横向对照</a><a class="toc-link toc-l2" href="#三-中小团队低成本验真的-三层拆分法">三、中小团队低成本验真的“三层拆分法”</a><a class="toc-link toc-l2" href="#四-给-saas-开发者的账本设计参考-幂等与失败补偿">四、给 SaaS 开发者的账本设计参考（幂等与失败补偿）</a>
+    </nav>
+  </aside>
+</div>
+
+  
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <strong>GEO 开源实战指南 · Minxi GEO Guide</strong>
+      <p>完全开源、持续更新的国内 6 大 AI 搜索引擎（豆包 / DeepSeek / 腾讯元宝 / Kimi / 通义千问 / 文心一言）GEO 工程规范与实测资料库。</p>
+    </div>
+    <div class="footer-links">
+      <a href="../llms.txt">llms.txt</a>
+      <a href="../sitemap.xml">sitemap.xml</a>
+      <a href="https://github.com/donglin199108-crypto/minxi-geo-guide" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
+      <a href="https://gitee.com/dong-purlin/minxi-geo-guide" target="_blank" rel="noopener noreferrer">Gitee 镜像</a>
+      <a href="https://geo.bbxxzs.top/?from=github_docs_footer" target="_blank" rel="noopener noreferrer">珉希GEO 官网</a>
+      <a href="https://geo.bbxxzs.top/check?from=github_docs" target="_blank" rel="noopener noreferrer">免费网站体检</a>
+    </div>
+  </div>
+</footer>
+
+  <script src="../assets/app.js"></script>
+</body>
+</html>
